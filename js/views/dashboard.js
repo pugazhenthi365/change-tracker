@@ -65,7 +65,7 @@ export function Dashboard({ ctx }) {
       <div class="pipeline">
         ${m.envStatus.map((s, i) => html`
           ${i > 0 && html`<div class="pipe-arrow">${Icon('arrow', 16)}</div>`}
-          <button class="env-card" onClick=${() => go('deploy', { env: s.env.id })}>
+          <button class="env-card" onClick=${() => go('deploy')}>
             <div class="env-name">${s.env.name}</div>
             ${!s.lastOk ? html`<span class="pill gray">Not deployed</span>`
               : s.behind.length === 0 ? html`<span class="pill green">${Icon('check', 13)} Up to date</span>`
@@ -82,10 +82,10 @@ export function Dashboard({ ctx }) {
         <div class="card-head"><h2>Waiting to commit</h2><a class="link" href="#/commit">Open commit ${Icon('chevron', 14)}</a></div>
         ${waitingGroups.length === 0 ? html`<${Empty} title="Nothing waiting">Every logged change is in a commit.<//>` : html`
           <div class="sol-list">${waitingGroups.map((g) => html`
-            <div class="sol-row">
-              <div class="sol-name">${g.solName}<span class="count dark">${g.count}</span></div>
+            <button class="sol-row" title=${'Open ' + g.solName + ' changes in Commit'} onClick=${() => go('commit', { sol: g.solId })}>
+              <div class="sol-name">${g.solName}<span class="count dark">${g.count}</span><span class="sol-go">${Icon('chevron', 14)}</span></div>
               <div class="chips">${g.cats.map((c) => html`<span class="chip">${c.catName} <b>${c.items.length}</b></span>`)}</div>
-            </div>`)}
+            </button>`)}
           </div>`}
       </section>
       <section class="card">
